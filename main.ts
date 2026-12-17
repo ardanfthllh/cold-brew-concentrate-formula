@@ -30,6 +30,10 @@ function validateEntry(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
+  // Coordinator guard: no stray edge whitespace eating the 180 cap.
+  if (text !== text.trim()) {
+    throw new Error("entry must not start or end with whitespace");
+  }
 }
 
 function main(): void {
